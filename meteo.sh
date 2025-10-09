@@ -38,13 +38,24 @@ EOB
 }
 
 __err() {
-  >&2 echo -e "\033[31mErreur\033[0m : ${@,,}"
   echo "-- --.-C"
+  >&2 echo -e "\033[31mErreur\033[0m : ${@,,}"
   exit 1
 }
 
 check_coord() {
-  [[ $1 =~ ^[0-9]+(\.[0-9]+)?$ ]] && return 0
+  [[ $2 =~ ^-?([0-9]+)(\.[0-9]+)?$ ]] && {
+    [[ $1 == "-a" ]] && {
+      (( ${BASH_REMATCH[1]} > 99 )) && return 1
+      return 0
+    }
+
+    [[ $1 == "-o" ]] && {
+      (( ${BASH_REMATCH[1]} > 180 )) && return 1
+      return 0
+    }
+  }
+
   return 1
 }
 
@@ -60,8 +71,8 @@ URL="https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&current=t
 LATITUDE="$1";  shift
 LONGITUDE="$1"; shift
 
-check_coord "$LATITUDE"  || __err "latitude invalide"
-check_coord "$LONGITUDE" || __err "longitude invalide"
+check_coord -a "$LATITUDE"  || __err "latitude invalide"
+check_coord -o "$LONGITUDE" || __err "longitude invalide"
 
 NIGHTDAY=("Lu" "So")
 
