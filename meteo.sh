@@ -14,15 +14,24 @@ AFFICHAGE :
   représente le temps qu'il fait sous la forme d'une concaténation
   de chaînes de deux caractères dont la signification est la suivante :
 
-  So(leil) Lu(ne)
-  Nu(ages) Pl(uie) (br)Ui(ne) Av(erse) Or(age) Gr(êle)
-  Ne(ige) A(verse de)n(eige) (Neige en gr)Ai(ns)
-  Br(ouillard)
-  Ge(l)
-  Ve(nt)
+  | Code    | Signification   |
+  | ------- | --------------- |
+  | So      | Soleil (jour)   |
+  | Lu      | Lune (nuit)     |
+  | Nu      | Nuages          |
+  | Ui      | Bruine          |
+  | Pl      | Pluie           |
+  | Av      | Averse          |
+  | Or      | Orage           |
+  | Gr      | Grêle           |
+  | Ne      | Neige           |
+  | Ai      | Neige en grains |
+  | Br      | Brouillard      |
+  | Ge      | Gel             |
+  | Ve      | Vent fort       |
 
   --desc
-    Affiche la description complète du temps qu'il fait actuellement
+    Affiche la description textuelle du temps qu'il fait actuellement
     dans la ville située aux coordonnées fournies en paramètre.
 
 EOB
@@ -96,6 +105,8 @@ case "$weather_code" in
   3)        weather+="Nu"             ;;
   45)       weather+="Br"             ;;
   48)       weather+="BrGe"           ;;
+  51|53|55) weather+="Ui"             ;;
+  56|57)    weather+="UiGe"           ;;
   61|63|65) weather+="Pl"             ;;
   66|67)    weather+="PlGe"           ;;
   71|73|75) weather+="Ne"             ;;
@@ -125,10 +136,12 @@ echo "$weather ${temperature}C"
     51) : "Bruine."                                ;;
     53) : "Bruine modérée."                        ;;
     55) : "Forte bruine."                          ;;
-    61) : "Pluie"                                  ;;
+    56) : "Bruine givrante."                       ;;
+    57) : "Forte bruine givrante."                 ;;
+    61) : "Pluie."                                 ;;
     63) : "Pluie modérée."                         ;;
     65) : "Forte pluie."                           ;;
-    66) : "Pluie verglaçante de faible intensité." ;;
+    66) : "Pluie verglaçante."                     ;;
     67) : "Forte pluie verglaçante."               ;;
     71) : "Chutes de neige."                       ;;
     73) : "Chutes de neige modérées."              ;;
