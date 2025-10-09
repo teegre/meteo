@@ -46,7 +46,7 @@ __err() {
 check_coord() {
   [[ $2 =~ ^-?([0-9]+)(\.[0-9]+)?$ ]] && {
     [[ $1 == "-a" ]] && {
-      (( ${BASH_REMATCH[1]} > 99 )) && return 1
+      (( ${BASH_REMATCH[1]} > 90 )) && return 1
       return 0
     }
 
