@@ -29,8 +29,8 @@ EOB
 }
 
 __err() {
-  >&2 echo -e "\033[31mErreur\033[0m : \033[1m$@\033[21m"
-  echo "?? ??.?C"
+  >&2 echo -e "\033[31mErreur\033[0m : ${@,,}"
+  echo "-- --.-C"
   exit 1
 }
 
@@ -127,14 +127,14 @@ echo "$weather ${temperature}C"
     55) : "Forte bruine."                          ;;
     61) : "Pluie"                                  ;;
     63) : "Pluie modérée."                         ;;
-    65) : "Forte pluie."                          ;;
+    65) : "Forte pluie."                           ;;
     66) : "Pluie verglaçante de faible intensité." ;;
     67) : "Forte pluie verglaçante."               ;;
     71) : "Chutes de neige."                       ;;
     73) : "Chutes de neige modérées."              ;;
     75) : "Fortes chutes de neige."                ;;
     80) : "Averse."                                ;;
-    81) : "Averse modérée.  "                      ;;
+    81) : "Averse modérée."                        ;;
     82) : "Forte averse."                          ;;
     85) : "Averse de neige."                       ;;
     86) : "Forte averse de neige."                 ;;
