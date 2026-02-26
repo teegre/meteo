@@ -60,7 +60,8 @@ check_coord() {
 }
 
 get_field() {
-    echo "$JSONRESPONSE" | jq -r ".$1"
+  echo "$JSONRESPONSE" | jq -r ".$1" 2> /dev/null ||
+    echo "{ "error": { "reason": "mais que se passe-t-il ?" } }"
 }
 
 [[ $1 ]] || { __help; exit 1; }
@@ -89,6 +90,7 @@ error="$(get_field error)"
 }
 
 is_day="$(get_field current.is_day)"
+is_day="${is_day%.*}" # NOTE:(teegre) 2026-02-26 `is_day` is now a float...
 weather_code="$(get_field current.weather_code)"
 temperature="$(get_field current.temperature_2m)"
 wind_speed="$(get_field current.wind_speed_10m)"
