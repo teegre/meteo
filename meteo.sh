@@ -67,7 +67,7 @@ get_field() {
 [[ $1 ]] || { __help; exit 1; }
 [[ $2 ]] || { __help; exit 1; }
 
-URL="https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&current=temperature_2m,weather_code,wind_speed_10m,is_day&timezone=auto&forecast_days=1&timeformat=unixtime"
+URL="https://api.open-meteo.com/v1/forecast?latitude=LAT&longitude=LON&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&timezone=auto&forecast_days=1&timeformat=unixtime"
 
 LATITUDE="$1";  shift
 LONGITUDE="$1"; shift
@@ -93,6 +93,7 @@ is_day="$(get_field current.is_day)"
 is_day="${is_day%.*}" # NOTE:(teegre) 2026-02-26 `is_day` is now a float...
 weather_code="$(get_field current.weather_code)"
 temperature="$(get_field current.temperature_2m)"
+apparent="$(get_field current.apparent_temperature)"
 wind_speed="$(get_field current.wind_speed_10m)"
 day_night="${NIGHTDAY[$is_day]}"
 
@@ -133,7 +134,7 @@ esac
 ((${wind_speed%%.*} >= 25)) && wind=1
 [[ $wind ]] && weather+="Ve"
 
-echo "$weather ${temperature}C"
+echo "$weather ${apparent}C"
 
 [[ $1 == --desc ]] && {
   case "$weather_code" in
@@ -169,6 +170,7 @@ echo "$weather ${temperature}C"
     99) : "Violent orage de grêle."                ;;
   esac
   desc="$_"
+    desc+="\nTempérature à 2m : ${temperature}C"
   [[ $wind ]] && desc+="\nVent : ${wind_speed} km/h"
   echo -e $desc
 }
